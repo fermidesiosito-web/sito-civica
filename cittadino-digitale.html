@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cittadino Digitale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=DQnurwnJS0TAQBooPpTt08KjHF7iTAF3q90zQ15HTAMkVzV5p-NVT7nO-2mnG-45BFzBbKEeN38L787xGQr5uVQ4LsXXJh7-BIKyMplhl7N4YToQqMA8oNJSwMBxc5NRAgq93qnAU656OdLkkzTfNW9XUsC0yFMlARHr6zK6WRskcvnf-tbfT1jbZKBUenR4jzMyL1sIxq5VBg8wuW-V1UByBRZmQp5ZPMlzegSeVBxoHpba3-iBZcharz2FnXgsrCqyl7yueZtKaKp7OmTj0U0L3kB-ACprkM6Gj5NtQo1K8_3SZFqWxiDyeILSb3gScimNqREG_9Kg_DCM9UISPA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9pdGlmZXJtaWRlc2lvLW15LnNoYXJlcG9pbnQuY29tL3BlcnNvbmFsL3RhbnppX2FuZHJleV9mZXJtaWRlc2lvX2VkdV9pdC9fbGF5b3V0cy8xNS9kb3dubG9hZC5hc3B4P1VuaXF1ZUlkPTVjYzMzODdiLThkYTEtNGMxMy1hMTg1LTUyNjUwYmRiNzViYiZUcmFuc2xhdGU9ZmFsc2UmQXBpVmVyc2lvbj0yLjAmRmlsZURvd25Db3JySWQ9OTg1MzY5MDEtOTg0OS00NDhmLWExNTQtYTJkYjJiNGQxNGZh"/><style>
+  :root {
+    --navy: #0f1b2d;
+    --navy-mid: #1a2e4a;
+    --gold: #c9a84c;
+    --gold-light: #e8d4a0;
+    --cream: #f7f3ec;
+    --cream-dark: #ede8df;
+    --text: #1a1a2e;
+    --text-light: #5a5a72;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(15,27,45,0.97);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 64px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 0.4rem 1rem;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links li a:hover { color: var(--gold); }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; padding-top: 64px; }
+  .page.active { display: block; }
+
+  /* ── HOME HERO ── */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .hero-image-col {
+    height: calc(100vh - 64px);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-image-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85);
+  }
+
+  .hero-image-col::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--cream) 100%);
+  }
+
+  .hero-text {
+    padding: clamp(2rem, 6vw, 6rem);
+    padding-left: clamp(2rem, 4vw, 5rem);
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--navy);
+    margin-bottom: 2rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-light);
+    max-width: 440px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0.9rem 2.2rem;
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border: 1px solid var(--navy);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .hero-cta:hover {
+    background: transparent;
+    color: var(--navy);
+  }
+
+  /* ── MENU SECTION ── */
+  .menu-section {
+    background: var(--navy);
+    padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 8vw, 8rem);
+  }
+
+  .menu-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 4rem;
+    letter-spacing: 0.04em;
+  }
+
+  .menu-section-title span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .menu-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem 6rem;
+  }
+
+  .menu-group-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .menu-item {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 1.1rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+
+  .menu-item:hover { padding-left: 0.5rem; }
+
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: rgba(247,243,236,0.85);
+    letter-spacing: 0.03em;
+    transition: color 0.25s;
+  }
+
+  .menu-item:hover .menu-item-name { color: var(--gold); }
+
+  .menu-item-arrow {
+    color: var(--gold);
+    opacity: 0;
+    font-size: 1.1rem;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .menu-item:hover .menu-item-arrow { opacity: 1; transform: translateX(4px); }
+
+  /* ── GALLERY ── */
+  .home-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem clamp(1.5rem, 6vw, 6rem);
+    background: var(--cream-dark);
+  }
+
+  .home-gallery figure {
+    overflow: hidden;
+    aspect-ratio: 3/4;
+  }
+
+  .home-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+
+  .home-gallery figure:hover img { transform: scale(1.04); }
+
+  /* ── INNER PAGE ── */
+  .inner-page {
+    min-height: calc(100vh - 64px);
+  }
+
+  .inner-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 64px);
+  }
+
+  .inner-hero-text {
+    padding: clamp(3rem, 7vw, 7rem) clamp(2rem, 6vw, 6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .inner-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .inner-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4.5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 2.5rem;
+  }
+
+  .inner-body {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--text-light);
+    font-weight: 300;
+    max-width: 500px;
+  }
+
+  .inner-body strong {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .back-btn {
+    margin-top: 3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--navy);
+    text-decoration: none;
+    border-bottom: 1px solid var(--navy);
+    padding-bottom: 2px;
+    transition: all 0.25s;
+    cursor: pointer;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .back-btn:hover { color: var(--gold); border-color: var(--gold); }
+
+  .inner-hero-image {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .inner-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ── DECORATIVE LINE ── */
+  .deco-line {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(247,243,236,0.45);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image-col { height: 55vw; }
+    .hero-image-col::after { background: linear-gradient(to bottom, transparent 50%, var(--cream) 100%); }
+    .inner-hero { grid-template-columns: 1fr; }
+    .inner-hero-image { min-height: 55vw; order: -1; }
+    .menu-cols { grid-template-columns: 1fr; gap: 3rem; }
+    .home-gallery { grid-template-columns: repeat(3,1fr); gap: 0.4rem; padding: 0.4rem; }
+    .hamburger { display: flex; }
+    .nav-links {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--navy);
+      flex-direction: column;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li a { padding: 0.75rem 0; font-size: 0.8rem; }
+  }
+
+  @media (max-width: 600px) {
+    .home-gallery { grid-template-columns: 1fr; }
+    .hero-image-col { height: 70vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">Cittadino Digitale</a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home');closeMenu()">Home</a></li>
+    <li><a onclick="showPage('accesso');closeMenu()">Accesso</a></li>
+    <li><a onclick="showPage('identita');closeMenu()">Identità</a></li>
+    <li><a onclick="showPage('trasparenza');closeMenu()">Trasparenza</a></li>
+    <li><a onclick="showPage('pagamenti');closeMenu()">Pagamenti</a></li>
+    <li><a onclick="showPage('fakenews');closeMenu()">Fake News</a></li>
+    <li><a onclick="showPage('privacy');closeMenu()">Privacy</a></li>
+    <li><a onclick="showPage('linguaggio');closeMenu()">Linguaggio</a></li>
+    <li><a onclick="showPage('liberta');closeMenu()">Libertà</a></li>
+    <li><a onclick="showPage('credenziali');closeMenu()">Credenziali</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-image-col">
+      <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/sara-gelosa-elisabetta-barra-neva-colnaghi-69fd950825edc.png"
+           alt="Cittadina digitale al lavoro">
+    </div>
+    <div class="hero-text">
+      <p class="hero-eyebrow">Italia Digitale</p>
+      <h1 class="hero-title">Cittadino<br><em>Digitale</em></h1>
+      <p class="hero-desc">Un cittadino digitale è una persona che utilizza le tecnologie dell'informazione e della comunicazione in modo consapevole, responsabile e sicuro per interagire con la società, le imprese e la pubblica amministrazione.</p>
+      <button class="hero-cta" onclick="document.querySelector('.menu-section').scrollIntoView({behavior:'smooth'})">Esplora i Diritti &amp; Doveri</button>
+    </div>
+  </section>
+
+  <section class="menu-section">
+    <h2 class="menu-section-title">Diritti e Doveri del<br><span>Cittadino Digitale</span></h2>
+
+    <div class="menu-cols">
+      <!-- DIRITTI -->
+      <div>
+        <p class="menu-group-label">Diritti</p>
+        <a class="menu-item" onclick="showPage('accesso')">
+          <span class="menu-item-name">Diritto all'Accesso</span>
+          <span class="menu-item-arrow">→</span>
+        </a>
+        <a class="menu-item" onclick="showPage('identita')">
+          <span class="menu-item-name">Diritto all'Identità Digitale</span>
+          <span class="menu-item-arrow">→</span>
+        </a>
+        <a class="menu-item" onclick="showPage('trasparenza')">
+          <span class="menu-item-name">Diritto alla Trasparenza</span>
+          <span class="menu-item-arrow">→</span>
+        </a>
+        <a class="menu-item" onclick="showPage('pagamenti')">
+          <span class="menu-item-name">Diritto ai Pagamenti Elettronici</span>
+          <span class="menu-item-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- DOVERI -->
+      <div>
+        <p class="menu-group-label">Doveri</p>
+        <a class="menu-item" onclick="showPage('fakenews')">
+          <span class="menu-item-name">Non Diffondere Fake News</span>
+          <span class="menu-item-arrow">→</span>
+        </a>
+        <a class="menu-item" onclick="showPage('privacy')">
+          <span class="menu-item-name">Rispettare la Privacy Altrui</span>
+          <span class="menu-item-arrow">→</span>
+        </a>
+        <a class="menu-item" onclick="showPage('linguaggio')">
+          <span class="menu-item-name">Usare un Linguaggio Civile</span>
+          <span class="menu-item-arrow">→</span>
+        </a>
+        <a class="menu-item" onclick="showPage('liberta')">
+          <span class="menu-item-name">Difendere la Libertà di Espressione</span>
+          <span class="menu-item-arrow">→</span>
+        </a>
+        <a class="menu-item" onclick="showPage('credenziali')">
+          <span class="menu-item-name">Proteggere le Proprie Credenziali</span>
+          <span class="menu-item-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-gallery">
+    <figure>
+      <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/sara-gelosa-elisabetta-barra-neva-colnaghi-69fd99deea819.png"
+           alt="Protezione credenziali online">
+    </figure>
+    <figure>
+      <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/sara-gelosa-elisabetta-barra-neva-colnaghi-6a02e2249a6f7.png"
+           alt="Lavoro digitale da casa">
+    </figure>
+    <figure>
+      <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/sara-gelosa-elisabetta-barra-neva-colnaghi-6a02e32bb098b.png"
+           alt="Segnalazione fake news">
+    </figure>
+  </div>
+
+  <footer>© 2026 Cittadino Digitale — Diritti e Doveri nell'Era Digitale</footer>
+</div>
+
+
+<!-- ═══════════ DIRITTO ALL'ACCESSO ═══════════ -->
+<div id="page-accesso" class="page">
+  <div class="inner-page">
+    <div class="inner-hero">
+      <div class="inner-hero-text">
+        <p class="inner-tag">Diritti · 01</p>
+        <div class="deco-line"></div>
+        <h1 class="inner-title">Diritto<br>all'Accesso</h1>
+        <p class="inner-body">È il diritto delle persone, in particolare quelle con disabilità, di accedere a tutte le fonti di informazione e ai relativi servizi in rete e di pubblica utilità nel settore privato e pubblico attraverso le tecnologie assistive o configurazioni particolari (ad es. accedere a documenti pubblicati in formato accessibile, usare siti e applicazioni mobili organizzati in una struttura informativa di facile consultazione, ecc.).</p>
+        <button class="back-btn" onclick="showPage('home')">← Torna alla Home</button>
+      </div>
+      <div class="inner-hero-image">
+        <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/sara-gelosa-elisabetta-barra-neva-colnaghi-6a02e85a2d4db.png"
+             alt="Donna che usa laptop con carta d'identità">
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Cittadino Digitale</footer>
+</div>
+
+
+<!-- ═══════════ IDENTITÀ DIGITALE ═══════════ -->
+<div id="page-identita" class="page">
+  <div class="inner-page">
+    <div class="inner-hero">
+      <div class="inner-hero-text">
+        <p class="inner-tag">Diritti · 02</p>
+        <div class="deco-line"></div>
+        <h1 class="inner-title">Diritto all'Identità<br>Digitale</h1>
+        <p class="inner-body">Ogni cittadino può disporre di un'identità digitale unica, facile da usare, per identificarsi in maniera sicura e accedere a tutti i servizi digitali pubblici italiani. L'identità digitale consente anche l'accesso ai servizi pubblici degli stati membri dell'Unione Europea. Il Sistema Pubblico di Identità Digitale (SPID) e la Carta d'Identità Elettronica (CIE), insieme alla Carta Nazionale dei Servizi (CNS) o Carta Regionale Servizi (CRS), sono gli strumenti di identificazione individuati dalla legge italiana (CAD).</p>
+        <button class="back-btn" onclick="showPage('home')">← Torna alla Home</button>
+      </div>
+      <div class="inner-hero-image">
+        <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/image-6a100b6dc9e72.png"
+             alt="Identità digitale">
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Cittadino Digitale</footer>
+</div>
+
+
+<!-- ═══════════ TRASPARENZA ═══════════ -->
+<div id="page-trasparenza" class="page">
+  <div class="inner-page">
+    <div class="inner-hero">
+      <div class="inner-hero-text">
+        <p class="inner-tag">Diritti · 03</p>
+        <div class="deco-line"></div>
+        <h1 class="inner-title">Diritto alla<br>Trasparenza</h1>
+        <p class="inner-body">La trasparenza digitale è l'evoluzione del principio di trasparenza amministrativa previsto dalla legge italiana; questo principio mira a rendere pubblici gli atti, le informazioni e i dati della pubblica amministrazione e a garantire il controllo democratico dei cittadini. La trasparenza digitale si basa sulla trasparenza proattiva e su quella reattiva.</p>
+        <button class="back-btn" onclick="showPage('home')">← Torna alla Home</button>
+      </div>
+      <div class="inner-hero-image">
+        <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/image-6a100d15a78c5.png"
+             alt="Schermo digitale trasparente con dati">
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Cittadino Digitale</footer>
+</div>
+
+
+<!-- ═══════════ PAGAMENTI ELETTRONICI ═══════════ -->
+<div id="page-pagamenti" class="page">
+  <div class="inner-page">
+    <div class="inner-hero">
+      <div class="inner-hero-text">
+        <p class="inner-tag">Diritti · 04</p>
+        <div class="deco-line"></div>
+        <h1 class="inner-title">Diritto ai Pagamenti<br>Elettronici</h1>
+        <p class="inner-body"><strong>Chiunque ha il diritto di effettuare tutti i pagamenti verso la Pubblica Amministrazione e gli esercenti di servizi di pubblica utilità attraverso le piattaforme di pagamento digitale.</strong> Un esempio è la piattaforma PagoPA che consente di pagare e ricevere la quietanza liberatoria in modo semplice e veloce. I pagamenti possono essere effettuati sia online che fisicamente (attraverso sportelli bancari o postali), con lo scopo di semplificare e standardizzare il processo di pagamento per la Pubblica Amministrazione e per i cittadini.</p>
+        <button class="back-btn" onclick="showPage('home')">← Torna alla Home</button>
+      </div>
+      <div class="inner-hero-image">
+        <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/image-6a100a132a3ce.png"
+             alt="Pagamenti digitali">
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Cittadino Digitale</footer>
+</div>
+
+
+<!-- ═══════════ FAKE NEWS ═══════════ -->
+<div id="page-fakenews" class="page">
+  <div class="inner-page">
+    <div class="inner-hero">
+      <div class="inner-hero-text">
+        <p class="inner-tag">Doveri · 01</p>
+        <div class="deco-line"></div>
+        <h1 class="inner-title">Non Diffondere<br>Fake News</h1>
+        <p class="inner-body">Tra i doveri del cittadino digitale è presente quello di non diffondere fake news e verificare l'attendibilità delle fonti e sviluppare il pensiero critico. Colui che diffonde fake news è perseguibile legalmente in quanto il proprio operato può andare a ledere i diritti altrui. Il reato connesso con la diffusione delle fake news è detto diffamazione a mezzo social.</p>
+        <button class="back-btn" onclick="showPage('home')">← Torna alla Home</button>
+      </div>
+      <div class="inner-hero-image">
+        <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/image-6a100e05eda48.png"
+             alt="Fake news alert">
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Cittadino Digitale</footer>
+</div>
+
+
+<!-- ═══════════ PRIVACY ═══════════ -->
+<div id="page-privacy" class="page">
+  <div class="inner-page">
+    <div class="inner-hero">
+      <div class="inner-hero-text">
+        <p class="inner-tag">Doveri · 02</p>
+        <div class="deco-line"></div>
+        <h1 class="inner-title">Rispettare la<br>Privacy Altrui</h1>
+        <p class="inner-body">Così come pretendiamo che i nostri dati personali siano protetti, dobbiamo fare lo stesso con le informazioni altrui; per questo motivo è bene che un utente non condivida con altri soggetti della rete dati personali propri e/o altrui soprattutto senza il consenso di coloro che sono i proprietari dei suddetti dati. Tutto questo è, oltre che una norma, una buona prassi di comportamento sia nel mondo digitale che in quello reale.</p>
+        <button class="back-btn" onclick="showPage('home')">← Torna alla Home</button>
+      </div>
+      <div class="inner-hero-image">
+        <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/image-1.png?w=800"
+             alt="Privacy digitale">
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Cittadino Digitale</footer>
+</div>
+
+
+<!-- ═══════════ LINGUAGGIO ═══════════ -->
+<div id="page-linguaggio" class="page">
+  <div class="inner-page">
+    <div class="inner-hero">
+      <div class="inner-hero-text">
+        <p class="inner-tag">Doveri · 03</p>
+        <div class="deco-line"></div>
+        <h1 class="inner-title">Usare un Linguaggio<br>Civile e Rispettoso</h1>
+        <p class="inner-body">Usare un linguaggio civile e rispettoso è un dovere che obbliga l'utente ad usare, mentre è nel web, un linguaggio responsabile favorendo la possibilità di creare online dialoghi costruttivi. Tutto ciò si ricollega anche all'idea della "netiquette". L'utilizzo di un linguaggio scorretto, oltre ad essere un danno morale, può essere anche perseguibile legalmente soprattutto se può essere collegato alla diffamazione, al cyberbullismo o rientrare nei cosiddetti "hate speech".</p>
+        <button class="back-btn" onclick="showPage('home')">← Torna alla Home</button>
+      </div>
+      <div class="inner-hero-image">
+        <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/image-3.png?w=1024"
+             alt="Comunicazione rispettosa">
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Cittadino Digitale</footer>
+</div>
+
+
+<!-- ═══════════ LIBERTÀ DI ESPRESSIONE ═══════════ -->
+<div id="page-liberta" class="page">
+  <div class="inner-page">
+    <div class="inner-hero">
+      <div class="inner-hero-text">
+        <p class="inner-tag">Doveri · 04</p>
+        <div class="deco-line"></div>
+        <h1 class="inner-title">Difendere la Libertà<br>di Espressione</h1>
+        <p class="inner-body">Chiunque ha il diritto di usare in modo accessibile ed efficace le tecnologie nei rapporti e nelle comunicazioni con le pubbliche amministrazioni, con i gestori di pubblici servizi e le società a controllo pubblico, ad esempio come l'invio e l'accesso ai documenti informatici o ai servizi tramite l'identità digitale (SPID, CIE, CNS) o il poter effettuare i pagamenti online verso le amministrazioni.</p>
+        <button class="back-btn" onclick="showPage('home')">← Torna alla Home</button>
+      </div>
+      <div class="inner-hero-image">
+        <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/image-4.png?w=700"
+             alt="Libertà di espressione digitale">
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Cittadino Digitale</footer>
+</div>
+
+
+<!-- ═══════════ CREDENZIALI ═══════════ -->
+<div id="page-credenziali" class="page">
+  <div class="inner-page">
+    <div class="inner-hero">
+      <div class="inner-hero-text">
+        <p class="inner-tag">Doveri · 05</p>
+        <div class="deco-line"></div>
+        <h1 class="inner-title">Proteggere le Proprie<br>Credenziali</h1>
+        <p class="inner-body">Il dovere di proteggere le proprie credenziali è un obbligo che va, innanzitutto, a tutelare il cittadino digitale stesso. Questo dovere porta l'utente della rete ad usare e custodire in modo attento le proprie credenziali e strumenti di autenticazione. Nel caso in cui un cittadino digitale venisse meno a questo suo dovere sarebbe perseguibile penalmente se la negligenza portasse alla facilitazione di azioni di hackeraggio contro lo stesso o contro terzi.</p>
+        <button class="back-btn" onclick="showPage('home')">← Torna alla Home</button>
+      </div>
+      <div class="inner-hero-image">
+        <img src="https://saraelineva-nugqj.wordpress.com/wp-content/uploads/2026/05/image-2.png?w=1024"
+             alt="Protezione credenziali">
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Cittadino Digitale</footer>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + id);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
+
+  // Make nav logo link clickable
+  document.querySelector('.nav-logo').addEventListener('click', () => showPage('home'));
+</script>
+</body>
+</html>

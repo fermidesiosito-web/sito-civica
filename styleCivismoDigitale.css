@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+:root {
+    --primary: #1e40af;
+    --primary-light: #3b82f6;
+    --accent: #10b981;
+    --dark: #0f172a;
+    --text: #334155;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --radius: 12px;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+/* Navbar */
+.navbar {
+    height: 80px; display: flex; align-items: center;
+    background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.nav-container { display: flex; justify-content: space-between; width: 100%; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
+.logo span { color: var(--primary); }
+.nav-links { display: flex; list-style: none; gap: 32px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--text); font-weight: 600; transition: 0.3s; }
+
+/* IL TASTO PARTECIPA BIANCO */
+.btn-white-sm {
+    background: var(--white);
+    color: var(--dark) !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    font-weight: 800 !important;
+}
+.btn-white-sm:hover {
+    background: var(--bg);
+    transform: translateY(-2px);
+}
+
+/* Hero */
+.hero { padding: 80px 0; background: radial-gradient(circle at top right, #e0e7ff, transparent); }
+.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
+.hero h1 { font-size: 3.5rem; line-height: 1.1; color: var(--dark); margin-bottom: 24px; }
+.text-gradient { background: linear-gradient(to right, var(--primary), var(--primary-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: 1.2rem; margin-bottom: 40px; }
+.hero-actions { display: flex; gap: 16px; }
+
+.badge { display: inline-block; padding: 6px 12px; background: #dbeafe; color: var(--primary); border-radius: 50px; font-size: 0.8rem; font-weight: 700; margin-bottom: 20px; }
+
+/* Bottoni generici */
+.btn-primary { background: var(--primary); color: white; padding: 14px 28px; border-radius: var(--radius); text-decoration: none; font-weight: 700; border: none; cursor: pointer; transition: 0.3s; }
+.btn-primary:hover { background: var(--dark); transform: translateY(-2px); }
+.btn-secondary { padding: 14px 28px; border-radius: var(--radius); text-decoration: none; font-weight: 700; color: var(--dark); border: 2px solid #e2e8f0; transition: 0.3s; }
+
+/* Sezione Info */
+.info-layout { padding: 60px 0; border-bottom: 1px solid #e2e8f0; }
+.section-title-left { font-size: 2.2rem; margin-bottom: 20px; color: var(--dark); }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+.info-item i { font-size: 2rem; color: var(--accent); margin-bottom: 15px; display: block; }
+.info-item h4 { font-size: 1.2rem; margin-bottom: 10px; color: var(--dark); }
+
+/* Sezioni e Grid */
+.section { padding: 80px 0; }
+.section-header { text-align: center; margin-bottom: 50px; }
+.bg-alt { background-color: white; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
+.grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); transition: 0.3s; }
+.card:hover { transform: translateY(-8px); }
+.card-img { height: 240px; background-size: cover; background-position: center; }
+.card-body { padding: 30px; }
+
+/* Split Section */
+.split-section { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.feature-list { list-style: none; margin-top: 25px; }
+.feature-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.feature-list i { color: var(--accent); }
+.form-card { background: var(--bg); padding: 40px; border-radius: 24px; border: 1px solid #e2e8f0; }
+input, textarea { width: 100%; padding: 16px; margin-bottom: 20px; border: 1px solid #cbd5e1; border-radius: var(--radius); font-family: inherit; }
+.full-width { width: 100%; }
+
+/* Footer */
+footer { background: var(--dark); color: #94a3b8; padding: 60px 0 30px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid #1e293b; }
+.footer-about .logo { color: white; margin-bottom: 15px; }
+.footer-links h4, .footer-social h4 { color: white; margin-bottom: 20px; }
+.footer-links a { display: block; color: inherit; text-decoration: none; margin-bottom: 10px; }
+.footer-copy { text-align: center; padding-top: 30px; font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+    .hero-grid, .grid-cards, .split-section, .footer-grid, .info-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.5rem; }
+}

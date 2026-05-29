@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Data - Home</title>
+    <style>
+        :root 
+		{
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --text: #334155;
+            --light: #f8fafc;
+        }
+		
+        body 
+		{
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text);
+            background-color: var(--light);
+        }
+		
+        header 
+		{
+            background-color: var(--primary);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+		
+        nav 
+		{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+		
+        nav a 
+		{
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 1.5rem;
+        }
+		
+        nav a:hover, nav a.active 
+		{
+            color: #38bdf8;
+        }
+		
+        .logo 
+		{
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-left: 0;
+        }
+		
+        .hero 
+		{
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+		
+        .hero h1 
+		{
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+		
+        .hero p 
+		{
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.9;
+        }
+		
+        .container 
+		{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+		
+        .btn 
+		{
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+		
+        .btn:hover 
+		{
+            background-color: #1d4ed8;
+        }
+		
+        .grid 
+		{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+		
+        .card 
+		{
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+		
+        footer 
+		{
+            background-color: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">📊 BigData Hub</a>
+            <div>
+                <a href="EraBigData.html" class="active">Home</a>
+                <a href="definizioneEraBigData.html">Definizione</a>
+                <a href="caratteristicheEraBigData.html">Le 3 V</a>
+                <a href="fontiEraBigData.html">Fonti</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>L'Era dei Big Data</h1>
+        <p>Scopri come la crescita esponenziale dei dati sta trasformando la tecnologia, l'economia e la nostra società.</p>
+        <a href="definizioneEraBigData.html" class="btn">Inizia</a>
+    </section>
+
+    <main class="container">
+        <h2 style="text-align: center; font-size: 2rem;">Esplora i Contenuti</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>1. Cos'é il Big Data</h3>
+                <p>Una panoramica completa per capire il significato tecnico e l'evoluzione di questo fenomeno globale.</p>
+                <a href="definizioneEraBigData.html" style="color: var(--accent); text-decoration: none; font-weight: bold;">Leggi tutto &rarr;</a>
+            </div>
+            <div class="card">
+                <h3>2. Le Caratteristiche</h3>
+                <p>Analizza i tre pilastri fondamentali che definiscono i grandi insiemi di dati: Volume, Varietà e Velocità.</p>
+                <a href="caratteristicheEraBigData.html" style="color: var(--accent); text-decoration: none; font-weight: bold;">Leggi tutto &rarr;</a>
+            </div>
+            <div class="card">
+                <h3>3. Le Fonti di Origine</h3>
+                <p>Da dove arrivano tutte queste informazioni? Scopri il ruolo di social, smartphone e sensori IoT.</p>
+                <a href="fontiEraBigData.html" style="color: var(--accent); text-decoration: none; font-weight: bold;">Leggi tutto &rarr;</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Progetto Big Data. Tutti i diritti riservati.</p>
+    </footer>
+
+</body>
+</html>

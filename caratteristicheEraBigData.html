@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Data - Le 3 V</title>
+    <style>
+	:root 
+	{
+		--primary: #0f172a;
+		--accent: #2563eb;
+		--text: #334155;
+		--light: #f8fafc;
+	}
+
+	body 
+	{
+		font-family: system-ui, -apple-system, sans-serif;
+		line-height: 1.6;
+		margin: 0;
+		color: var(--text);
+		background-color: var(--light);
+	}
+
+	header 
+	{
+		background-color: var(--primary);
+		padding: 1rem 2rem;
+		position: sticky;
+		top: 0;
+		z-index: 100;
+	}
+
+	nav 
+	{
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	nav a 
+	{
+		color: white;
+		text-decoration: none;
+		font-weight: 500;
+		margin-left: 1.5rem;
+	}
+
+	nav a:hover 
+	{
+		color: #38bdf8;
+	}
+
+	nav a.active 
+	{
+		color: #38bdf8;
+	}
+
+	.logo 
+	{
+		font-weight: bold;
+		font-size: 1.4rem;
+		margin-left: 0;
+	}
+
+	.page-header 
+	{
+		background-color: #1e293b;
+		color: white;
+		padding: 3rem 2rem;
+		text-align: center;
+	}
+
+	.container 
+	{
+		max-width: 1000px;
+		margin: 0 auto;
+		padding: 4rem 2rem;
+	}
+
+	.v-grid 
+	{
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 2rem;
+	}
+
+	.v-box 
+	{
+		background: white;
+		padding: 2.5rem;
+		border-radius: 0.5rem;
+		border-top: 5px solid var(--accent);
+		box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+	}
+
+	.v-box h2 
+	{
+		margin-top: 0;
+		color: #1e3a8a;
+	}
+
+	footer 
+	{
+		background-color: var(--primary);
+		color: #94a3b8;
+		text-align: center;
+		padding: 2rem;
+		margin-top: 4rem;
+	}
+
+		
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">📊 BigData Hub</a>
+            <div>
+                <a href="EraBigData.html">Home</a>
+                <a href="definizioneEraBigData.html">Definizione</a>
+                <a href="caratteristicheEraBigData.html" class="active">Le 3 V</a>
+                <a href="fontiEraBigData.html">Fonti</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Le Caratteristiche dei Big Data</h1>
+        <p>Il modello classico per comprendere la natura dei dati massivi</p>
+    </div>
+
+    <main class="container">
+        <div class="v-grid">
+            <div class="v-box">
+                <h2>Volume</h2>
+                <p>Si riferisce alla quantità astronomica di dati generati ogni secondo. Non parliamo più di Gigabyte, ma di Terabyte, Petabyte e Zettabyte generati globalmente. Questa mole richiede infrastrutture di archiviazione scalabili basate su cloud.</p>
+            </div>
+            <div class="v-box">
+                <h2>Velocità</h2>
+                <p>Indica la rapidità con cui i nuovi dati vengono creati e la necessità di analizzarli quasi istantaneamente. Un esempio chiaro sono i sistemi di rilevamento frodi delle carte di credito, che devono approvare o bloccare una transazione in pochi millisecondi.</p>
+            </div>
+            <div class="v-box">
+                <h2>Varietà</h2>
+                <p>I dati moderni arrivano in qualsiasi formato. Si dividono in strutturati (tabelle tradizionali), semi-strutturati (file XML o JSON) e non strutturati (immagini, video HD, file audio e messaggi di testo libero), che rappresentano la fetta più complessa da elaborare.</p>
+            </div>
+        </div>
+        
+        <p style="margin-top: 4rem; text-align: center;">
+            <a href="fontiEraBigData.html" style="color: var(--accent); text-decoration: none; font-weight: bold;">Da dove vengono questi dati? Guarda le Fonti &rarr;</a>
+        </p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Progetto Big Data. Tutti i diritti riservati.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Cloudflare Pages — Redirects
+# Per un sito statico HTML puro, non servono redirect speciali.
+# Questo file è incluso come riferimento per futuri redirect.
+
+# Esempi:
+# /vecchia-pagina /nuova-pagina 301
+# /blog/* /articoli/:splat 302

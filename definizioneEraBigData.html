@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Data - Definizione</title>
+    <style>
+	
+	:root 
+	{
+		--primary: #0f172a;
+		--accent: #2563eb;
+		--text: #334155;
+		--light: #f8fafc;
+	}
+
+	body 
+	{
+		font-family: system-ui, -apple-system, sans-serif;
+		line-height: 1.6;
+		margin: 0;
+		color: var(--text);
+		background-color: var(--light);
+	}
+
+	header 
+	{
+		background-color: var(--primary);
+		padding: 1rem 2rem;
+		position: sticky;
+		top: 0;
+		z-index: 100;
+	}
+
+	nav 
+	{
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	nav a 
+	{
+		color: white;
+		text-decoration: none;
+		font-weight: 500;
+		margin-left: 1.5rem;
+	}
+
+	nav a:hover 
+	{
+		color: #38bdf8;
+	}
+
+	nav a.active 
+	{
+		color: #38bdf8;
+	}
+
+	.page-header 
+	{
+		background-color: #1e293b;
+		color: white;
+		padding: 3rem 2rem;
+		text-align: center;
+	}
+
+	.container 
+	{
+		max-width: 800px;
+		margin: 0 auto;
+		padding: 4rem 2rem;
+		background: white;
+		margin-top: -2rem;
+		border-radius: 0.5rem;
+		box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+	}
+
+.highlight 
+{
+    background-color: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+footer 
+{
+    background-color: var(--primary);
+    color: #94a3b8;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+}
+	
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">📊 BigData Hub</a>
+            <div>
+                <a href="EraBigData.html">Home</a>
+                <a href="definizioneEraBigData.html" class="active">Definizione</a>
+                <a href="caratteristicheEraBigData.html">Le 3 V</a>
+                <a href="fontiEraBigData.html">Fonti</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Cos'è un Big Data?</h1>
+        <p>Definizione e concetti chiave dell'informazione massiva</p>
+    </div>
+
+    <main class="container">
+        <h2>La Definizione Tecnica</h2>
+        <p>Il termine <strong>Big Data</strong> non si riferisce semplicemente a una grande quantità di dati, ma descrive insiemi di informazioni così voluminosi, veloci e complessi che i software di gestione dati tradizionali (come i database relazionali o i classici fogli di calcolo Excel) non sono in grado di immagazzinarli o elaborarli.</p>
+        
+        <div class="highlight">
+            <strong>Nota di contesto:</strong> Per estrarre valore dai Big Data non basta accumularli. È necessario l'utilizzo di tecnologie avanzate come l'Intelligenza Artificiale, algoritmi di Machine Learning e piattaforme di calcolo distribuito.
+        </div>
+
+        <h2>Perché sono importanti oggi?</h2>
+        <p>I dati grezzi sono il "nuovo petrolio" dell'economia digitale. Se analizzati correttamente, permettono alle aziende e ai governi di identificare trend nascosti, prevenire frodi finanziarie, personalizzare i servizi medici e automatizzare processi complessi in tempo reale.</p>
+        
+        <p style="margin-top: 3rem; text-align: center;">
+            <a href="caratteristicheEraBigData.html" style="color: var(--accent); text-decoration: none; font-weight: bold;">Scopri le caratteristiche delle 3 V &rarr;</a>
+        </p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Progetto Big Data. Tutti i diritti riservati.</p>
+    </footer>
+
+</body>
+</html>

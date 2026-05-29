@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CITTADINANZA DIGITALE</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600&display=swap%22 rel="stylesheet">
+<style>
+
+        :root {
+
+            --bg: #050505;
+
+            --surface: #0f0f12;
+
+            --primary: #00f2ff;
+
+            --secondary: #7000ff;
+
+            --accent: #ff0055;
+
+            --text-main: #f0f0f0;
+
+            --text-dim: #a0a0a0;
+
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+        }
+ 
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+ 
+        body {
+
+            background-color: var(--bg);
+
+            color: var(--text-main);
+
+            font-family: 'Inter', sans-serif;
+
+            line-height: 1.6;
+
+            overflow-x: hidden;
+
+            cursor: none; 
+
+        }
+ 
+
+        #progress-bar {
+
+            position: fixed; top: 0; left: 0; height: 4px;
+
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+
+            width: 0%; z-index: 2000; transition: width 0.1s ease;
+
+        }
+ 
+
+        #custom-cursor {
+
+            width: 20px; height: 20px; border: 2px solid var(--primary);
+
+            border-radius: 50%; position: fixed; pointer-events: none;
+
+            z-index: 9999; transition: transform 0.15s ease, background 0.3s ease;
+
+            transform: translate(-50%, -50%);
+
+        }
+ 
+        h1, h2, h3, .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+ 
+
+        ::-webkit-scrollbar { width: 6px; }
+
+        ::-webkit-scrollbar-track { background: var(--bg); }
+
+        ::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
+ 
+
+        nav {
+
+            position: fixed; top: 0; width: 100%; padding: 20px 5%;
+
+            display: flex; justify-content: space-between; align-items: center;
+
+            background: rgba(5, 5, 5, 0.7); backdrop-filter: blur(20px);
+
+            z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05);
+
+        }
+ 
+        .logo { font-size: 1.5rem; color: var(--primary); letter-spacing: -1px; }
+
+        .logo span { color: var(--text-main); }
+ 
+        nav ul { display: flex; list-style: none; gap: 30px; }
+
+        nav ul a { 
+
+            text-decoration: none; color: var(--text-dim); 
+
+            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;
+
+            transition: var(--transition);
+
+        }
+
+        nav ul a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+ 
+
+        .hero {
+
+            height: 100vh; display: flex; flex-direction: column;
+
+            justify-content: center; align-items: center; text-align: center;
+
+            padding: 0 10%; background: radial-gradient(circle at 50% 50%, rgba(112, 0, 255, 0.08) 0%, transparent 60%);
+
+        }
+ 
+        .hero h1 { 
+
+            font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 25px; 
+
+            background: linear-gradient(to bottom, #fff 40%, var(--primary));
+
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+
+            animation: fadeInDown 1s ease;
+
+        }
+ 
+        .hero p { color: var(--text-dim); max-width: 800px; font-size: 1.2rem; margin-bottom: 40px; animation: fadeInUp 1s ease 0.3s backwards; }
+ 
+
+        section { padding: 120px 10%; border-bottom: 1px solid rgba(255,255,255,0.03); opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+
+        section.visible { opacity: 1; transform: translateY(0); }
+ 
+        .section-tag { color: var(--accent); font-size: 0.8rem; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+
+        h2 { font-size: 3rem; margin-bottom: 40px; letter-spacing: -1.5px; }
+ 
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        .card { 
+
+            background: var(--surface); padding: 40px; border-radius: 24px; 
+
+            border: 1px solid rgba(255,255,255,0.05); transition: var(--transition);
+
+            position: relative; overflow: hidden;
+
+        }
+
+        .card::before {
+
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+
+            background: linear-gradient(45deg, transparent, rgba(0, 242, 255, 0.03), transparent);
+
+            transform: translateX(-100%); transition: 0.6s;
+
+        }
+
+        .card:hover::before { transform: translateX(100%); }
+
+        .card:hover { border-color: var(--primary); transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+ 
+        .highlight-box {
+
+            background: rgba(112, 0, 255, 0.03); padding: 35px;
+
+            border-left: 2px solid var(--secondary); margin: 40px 0; border-radius: 0 20px 20px 0;
+
+        }
+ 
+
+        #backToTop {
+
+            position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px;
+
+            background: var(--surface); border: 1px solid var(--primary); color: var(--primary);
+
+            border-radius: 50%; cursor: pointer; display: none; justify-content: center;
+
+            align-items: center; z-index: 1001; transition: 0.3s;
+
+        }
+
+        #backToTop:hover { background: var(--primary); color: var(--bg); }
+ 
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+ 
+        @media (max-width: 768px) {
+
+            body { cursor: auto; }
+
+            #custom-cursor { display: none; }
+
+            nav ul { display: none; }
+
+        }
+</style>
+</head>
+<body>
+ 
+    <div id="progress-bar"></div>
+<div id="custom-cursor"></div>
+<button id="backToTop">↑</button>
+ 
+    <nav>
+<div class="logo">CITTADINANZA<span>DIGITALE</span></div>
+<ul>
+<li><a href="#scenario" class="nav-link">Scenario</a></li>
+<li><a href="#psicologia" class="nav-link">Psicologia</a></li>
+<li><a href="#difesa" class="nav-link">Difesa</a></li>
+<li><a href="#azione" class="nav-link">Azione</a></li>
+</ul>
+</nav>
+ 
+    <header class="hero">
+<span class="section-tag" style="color:var(--primary)">Cittadinanza Attiva</span>
+<h1>Cittadinanza digitale: disinformazione, manipolazione e pensiero critico</h1>
+<p>Oggi abitare lo spazio digitale non significa semplicemente "usare strumenti", ma risiedere in un ecosistema che modella le nostre opinioni, i nostri acquisti e, soprattutto, il nostro voto.</p>
+<div class="highlight-box" style="max-width: 850px; text-align: left;">
+
+            La cittadinanza digitale non è dunque una competenza tecnica, ma l’evoluzione della cittadinanza attiva: un esercizio di responsabilità che richiede la capacità di navigare criticamente tra flussi informativi sempre più inquinati.
+</div>
+</header>
+ 
+    <section id="scenario">
+<span class="section-tag">01. Il Nuovo Scenario</span>
+<h2>L’Informazione come Campo di Battaglia</h2>
+<div class="content-block">
+<p>Nell’era dell’infodemia, l’eccesso di informazioni non produce necessariamente cittadini più informati, ma spesso cittadini più confusi. La disinformazione non è un fenomeno nuovo, ma la sua velocità di propagazione è senza precedenti.</p>
+</div>
+<div class="grid">
+<div class="card">
+<h3>Disinformazione vs misinformazione</h3>
+<p>È fondamentale distinguere tra la diffusione involontaria di notizie false (misinformation) e la creazione deliberata di contenuti ingannevoli per scopi politici o economici (disinformation).</p>
+</div>
+<div class="card">
+<h3>La manipolazione algoritmica</h3>
+<p>Le piattaforme social non sono specchi neutri della realtà. I loro algoritmi premiano il coinvolgimento (engagement), che spesso è alimentato da rabbia, indignazione e contenuti polarizzanti.</p>
+</div>
+<div class="card">
+<h3>Echo chambers</h3>
+<p>Questo crea le cosiddette Echo Chambers (camere dell'eco), dove l'utente è esposto solo a idee che confermano i suoi pregiudizi.</p>
+</div>
+</div>
+</section>
+ 
+    <section id="psicologia" style="background: var(--surface);">
+<span class="section-tag">02. Vulnerabilità</span>
+<h2>La psicologia della credulità: perché ci caschiamo?</h2>
+<div class="content-block">
+<p>La tecnologia sfrutta le vulnerabilità del cervello umano. La manipolazione digitale ha successo perché si innesta su meccanismi cognitivi ancestrali:</p>
+</div>
+<div class="grid">
+<div class="card">
+<h3>Bias di conferma</h3>
+<p>Tendiamo a dare credito alle notizie che supportano ciò che già pensiamo, ignorando le prove contrarie.</p>
+</div>
+<div class="card">
+<h3>Effetto verità illusoria</h3>
+<p>La ripetizione costante di una menzogna la rende familiare e, col tempo, percepita come vera.</p>
+</div>
+<div class="card">
+<h3>L’economia dell’attenzione</h3>
+<p>In un mondo che corre, il "titolo shock" vince sull'approfondimento. La manipolazione sfrutta la nostra pigrizia cognitiva, spingendoci a condividere contenuti senza averli letti.</p>
+</div>
+</div>
+</section>
+ 
+    <section id="difesa">
+<span class="section-tag">03. Strumenti di difesa</span>
+<h2>Il pensiero critico come strumento di difesa</h2>
+<div class="content-block">
+<p>Se la disinformazione è il virus, il pensiero critico è il sistema immunitario del cittadino digitale. Non significa essere cinici o non credere a nulla, ma adottare un metodo di analisi rigoroso:</p>
+</div>
+<div class="grid">
+<div class="card">
+<h3>1. Verifica della fonte</h3>
+<p>Chi scrive? Quali sono le sue credenziali? È una testata giornalistica, un blog d'opinione o un bot?</p>
+</div>
+<div class="card">
+<h3>2. Analisi del contesto</h3>
+<p>Spesso la manipolazione avviene decontestualizzando fatti reali (es. una foto di dieci anni fa spacciata per attuale).</p>
+</div>
+<div class="card">
+<h3>3. Riconoscimento delle emozioni</h3>
+<p>Se un contenuto provoca un’improvvisa ondata di rabbia o paura, è probabile che sia stato progettato per manipolare il giudizio.</p>
+</div>
+</div>
+</section>
+ 
+    <section id="azione" style="border-bottom: none;">
+<span class="section-tag">04. Cittadinanza Attiva</span>
+<h2>Dalla consapevolezza all'azione</h2>
+<div class="content-block">
+<p>Essere un cittadino digitale attivo significa assumersi la responsabilità delle proprie "impronte" online. Ogni condivisione, commento o "like" è un voto che diamo a un certo tipo di informazione.</p>
+</div>
+<div class="grid">
+<div class="card">
+<h3>L'etica della condivisione</h3>
+<p>Prima di diffondere un contenuto, il cittadino attivo si chiede: "È vero? È utile? È rispettoso?". Interrompere la catena della disinformazione è un atto di difesa della democrazia.</p>
+</div>
+<div class="card">
+<h3>Contrasto all'hate speech</h3>
+<p>La cittadinanza attiva si manifesta anche nel non restare indifferenti di fronte alla violenza verbale e alla manipolazione del dibattito pubblico, promuovendo un dialogo basato sui fatti e sul rispetto.</p>
+</div>
+</div>
+<div class="highlight-box" style="margin-top: 60px; text-align: center; border-left: none; border: 1px solid var(--primary);">
+<h2 style="font-size: 1.8rem; color: var(--primary);">Conclusione</h2>
+<p style="color: var(--text-dim); margin-top: 15px;">La cittadinanza digitale non è un traguardo, ma un processo continuo di educazione. In un mondo in cui l'intelligenza artificiale può generare immagini e testi indistinguibili dal vero, il pensiero critico non è più un "optional" culturale, ma il requisito essenziale per rimanere liberi. Solo attraverso una cittadinanza consapevole e attiva possiamo trasformare la rete da luogo di manipolazione a spazio di reale partecipazione democratica.</p>
+</div>
+</section>
+ 
+    <script>
+
+
+        const cursor = document.getElementById('custom-cursor');
+
+        document.addEventListener('mousemove', e => {
+
+            cursor.style.left = e.clientX + 'px';
+
+            cursor.style.top = e.clientY + 'px';
+
+        });
+ 
+
+        document.querySelectorAll('a, button, .card').forEach(el => {
+
+            el.addEventListener('mouseenter', () => {
+
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+
+                cursor.style.background = 'rgba(0, 242, 255, 0.2)';
+
+            });
+
+            el.addEventListener('mouseleave', () => {
+
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+
+                cursor.style.background = 'transparent';
+
+            });
+
+        });
+ 
+
+        const sections = document.querySelectorAll('section');
+
+        const progressBar = document.getElementById('progress-bar');
+
+        const btt = document.getElementById('backToTop');
+ 
+        window.addEventListener('scroll', () => {
+
+
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+            const scrolled = (winScroll / height) * 100;
+
+            progressBar.style.width = scrolled + "%";
+ 
+
+            sections.forEach(sec => {
+
+                const top = window.scrollY;
+
+                const offset = sec.offsetTop - 400;
+
+                if (top >= offset) {
+
+                    sec.classList.add('visible');
+
+                }
+
+            });
+ 
+    
+
+            if (winScroll > 500) { btt.style.display = "flex"; } else { btt.style.display = "none"; }
+
+        });
+ 
+        btt.addEventListener('click', () => { window.scrollTo({top: 0, behavior: 'smooth'}); });
+</script>
+</body>
+</html>
+ 

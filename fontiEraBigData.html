@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Data - Fonti</title>
+    <style>
+	:root 
+	{
+		--primary: #0f172a;
+		--accent: #2563eb;
+		--text: #334155;
+		--light: #f8fafc;
+	}
+
+	body 
+	{
+		font-family: system-ui, -apple-system, sans-serif;
+		line-height: 1.6;
+		margin: 0;
+		color: var(--text);
+		background-color: var(--light);
+	}
+
+	header 
+	{
+		background-color: var(--primary);
+		padding: 1rem 2rem;
+		position: sticky;
+		top: 0;
+		z-index: 100;
+	}
+
+	nav 
+	{
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	nav a 
+	{
+		color: white;
+		text-decoration: none;
+		font-weight: 500;
+		margin-left: 1.5rem;
+	}
+
+	nav a:hover 
+	{
+		color: #38bdf8;
+	}
+
+	nav a.active 
+	{
+		color: #38bdf8;
+	}
+
+	.logo 
+	{
+		font-weight: bold;
+		font-size: 1.4rem;
+		margin-left: 0;
+	}
+
+	.page-header 
+	{
+		background-color: #1e293b;
+		color: white;
+		padding: 3rem 2rem;
+		text-align: center;
+	}
+
+	.container 
+	{
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 4rem 2rem;
+	}
+
+	.fonte-item 
+	{
+		background: white;
+		padding: 2rem;
+		border-radius: 0.5rem;
+		margin-bottom: 1.5rem;
+		box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+		display: flex;
+		gap: 1.5rem;
+		align-items: flex-start;
+	}
+
+	.fonte-icon 
+	{
+		font-size: 2.5rem;
+		background: #f1f5f9;
+		padding: 0.5rem;
+		border-radius: 0.375rem;
+	}
+
+	.fonte-text h3 
+	{
+		margin-top: 0;
+		color: var(--primary);
+	}
+
+	footer 
+	{
+		background-color: var(--primary);
+		color: #94a3b8;
+		text-align: center;
+		padding: 2rem;
+		margin-top: 4rem;
+	}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">📊 BigData Hub</a>
+            <div>
+                <a href="EraBigData.html">Home</a>
+                <a href="definizioneEraBigData.html">Definizione</a>
+                <a href="caratteristicheEraBigData.html">Le 3 V</a>
+                <a href="fontieraBigdata.html" class="active">Fonti</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Le Fonti dei Big Data</h1>
+        <p>Da dove provengono i flussi massivi di informazioni?</p>
+    </div>
+
+    <main class="container">
+        
+        <div class="fonte-item">
+            <div class="fonte-icon">💬</div>
+            <div class="fonte-text">
+                <h3>Social Network</h3>
+                <p>Post, mi piace, commenti, condivisioni e video su piattaforme come Instagram, TikTok e X. Generano una quantità immensa di dati non strutturati che riflettono le opinioni, i trend di mercato e i comportamenti dei consumatori in tempo reale.</p>
+            </div>
+        </div>
+
+        <div class="fonte-item">
+            <div class="fonte-icon">📱</div>
+            <div class="fonte-text">
+                <h3>Applicazioni Mobili (App)</h3>
+                <p>Le applicazioni installate sugli smartphone tracciano costantemente abitudini d'acquisto, preferenze di navigazione, swipe e tempi di utilizzo. Questi flussi di dati permettono un livello di personalizzazione pubblicitaria mai visto prima.</p>
+            </div>
+        </div>
+
+        <div class="fonte-item">
+            <div class="fonte-icon">🌡️</div>
+            <div class="fonte-text">
+                <h3>Sensori e IoT (Internet of Things)</h3>
+                <p>Dispositivi industriali, centraline meteo, telecamere stradali e termostati intelligenti. Raccolgono informazioni costanti sui parametri fisici e ambientali del mondo reale senza bisogno dell'intervento umano diretto.</p>
+            </div>
+        </div>
+
+        <div class="fonte-item">
+            <div class="fonte-icon">⌚</div>
+            <div class="fonte-text">
+                <h3>Dispositivi Digitali e Wearable</h3>
+                <p>Smartwatch, fitness tracker e sistemi di domotica residenziale. Registrano costantemente dati biometrici personali (battito cardiaco, ore di sonno, passi) e abitudini quotidiane, creando preziosi database per il settore della salute.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Progetto Big Data. Tutti i diritti riservati.</p>
+    </footer>
+
+</body>
+</html>

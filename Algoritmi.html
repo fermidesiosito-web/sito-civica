@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algoritmi & Profilazione Utenti | Educazione ai Big Data</title>
+<link rel="stylesheet" href="stileAlgoritmi.css">
+</head>
+<body>
+
+<!-- BARRA DI PROGRESSO DI LETTURA -->
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- NAVIGAZIONE -->
+<nav id="mainNav">
+  <div class="nav-brand">🧠 AlgoProfilo</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#algorithm">Algoritmo</a></li>
+    <li><a href="#profiling">Profilazione</a></li>
+    <li><a href="#how-it-works">Come Funziona</a></li>
+    <li><a href="#examples">Esempi</a></li>
+    <li><a href="#risks">Rischi</a></li>
+    <li><a href="#demo">Demo</a></li>
+  </ul>
+  <button class="theme-btn" id="themeToggle" aria-label="Attiva modalità scura">
+    <span id="themeIcon">🌙</span>
+    <span id="themeLabel">Scuro</span>
+  </button>
+  <div class="hamburger" id="hamburger" aria-label="Apri menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Risorsa Educativa per la Cittadinanza Digitale
+    </div>
+    <h1>Algoritmi &<br><span>Profilazione Utenti</span></h1>
+    <p>Scopri come i tuoi dati modellano l'internet che vedi — e cosa significa per la tua privacy, libertà e vita digitale.</p>
+    <a href="#algorithm" class="hero-cta">Inizia ad Esplorare →</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scorri</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- SEZIONE ALGORITMO -->
+<section id="algorithm">
+  <div class="container">
+    <div class="section-intro reveal">
+      <div class="section-label">Capitolo 01</div>
+      <h2>Cos'è un <span class="text-gradient">Algoritmo?</span></h2>
+      <div class="divider"></div>
+      <p>Un algoritmo è un insieme preciso e sequenziale di istruzioni per risolvere un problema o eseguire un compito. Pensaci come una ricetta — ma invece di cucinare, elabora dati e prende decisioni alla velocità della luce.</p>
+    </div>
+    <div class="grid-2">
+      <div class="reveal reveal-delay-1">
+        <div class="algo-visual">
+          <div class="code-header">
+            <div class="code-dot" style="background:#ff5f57"></div>
+            <div class="code-dot" style="background:#febc2e"></div>
+            <div class="code-dot" style="background:#28c840"></div>
+            <span style="font-size:0.75rem;color:var(--text-muted);margin-left:0.5rem">raccomandazione.py</span>
+          </div>
+          <div id="codeLines">
+            <div class="code-line"><span class="kw">def</span> <span class="fn">raccomanda_contenuto</span>(utente):</div>
+            <div class="code-line">&nbsp;&nbsp;dati = <span class="fn">raccogli_dati</span>(utente)</div>
+            <div class="code-line">&nbsp;&nbsp;profilo = <span class="fn">analizza_comportamento</span>(dati)</div>
+            <div class="code-line">&nbsp;&nbsp;punteggio = <span class="fn">calcola_rilevanza</span>(profilo)</div>
+            <div class="code-line">&nbsp;&nbsp;<span class="kw">if</span> punteggio > <span class="num">0.75</span>:</div>
+            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"Mostra pubblicità mirata"</span></div>
+            <div class="code-line">&nbsp;&nbsp;<span class="kw">else</span>:</div>
+            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"Mostra contenuto generico"</span></div>
+          </div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.75rem;padding-left:0.25rem">▲ Esempio semplificato di un algoritmo di raccomandazione</p>
+      </div>
+      <div class="reveal reveal-delay-2" style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="card">
+          <div class="card-icon" style="background:rgba(37,99,235,0.1)">⚙️</div>
+          <h3>Regole Chiare</h3>
+          <p style="font-size:0.88rem">Ogni algoritmo segue una logica precisa — nessuna supposizione, nessuna emozione. Elabora solo ciò per cui è stato programmato.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:rgba(124,58,237,0.1)">⚡</div>
+          <h3>Velocità Fulminea</h3>
+          <p style="font-size:0.88rem">Una singola piattaforma come YouTube esegue milioni di decisioni algoritmiche al secondo per decidere cosa vedi dopo.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:rgba(13,148,136,0.1)">🎯</div>
+          <h3>Orientato all'Obiettivo</h3>
+          <p style="font-size:0.88rem">Gli algoritmi ottimizzano per un obiettivo specifico — di solito massimizzare il coinvolgimento, i clic o le entrate pubblicitarie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEZIONE PROFILAZIONE -->
+<section id="profiling">
+  <div class="container">
+    <div class="section-intro reveal">
+      <div class="section-label">Capitolo 02</div>
+      <h2>Cos'è la <span class="text-gradient">Profilazione Utenti?</span></h2>
+      <div class="divider"></div>
+      <p>La profilazione utenti è il processo di raccolta, organizzazione e interpretazione dei dati sugli individui per costruire un dettagliato ritratto digitale di chi sono, cosa gli piace e come si comportano online.</p>
+    </div>
+    <div class="steps reveal reveal-delay-1">
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num blue">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h3>Raccolta dei Dati</h3>
+          <p style="font-size:0.88rem">Ogni clic, ricerca, scorrimento, acquisto e persino il passaggio del mouse vengono registrati. Il tuo dispositivo, la tua posizione e il fingerprint del browser aggiungono ulteriori dettagli al tuo portafoglio invisibile.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num purple">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h3>Riconoscimento di Pattern</h3>
+          <p style="font-size:0.88rem">I modelli di machine learning rilevano pattern nel tuo comportamento — e in quello di milioni di utenti simili a te — per identificare i tuoi interessi, il tuo umore e persino le tue opinioni politiche.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num teal">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h3>Costruzione del Profilo</h3>
+          <p style="font-size:0.88rem">Viene creato un profilo unico e costantemente aggiornato — potresti essere classificato come "18–24 | tifoso sportivo | nottambulo | probabile acquirente di sneakers".</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num amber">4</div>
+        </div>
+        <div class="step-content">
+          <h3>Previsione e Targeting</h3>
+          <p style="font-size:0.88rem">Il profilo viene usato per prevedere comportamenti futuri e fornire contenuti iper-mirati, pubblicità, prezzi e persino notizie — plasmando la tua realtà.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prima / Dopo -->
+    <div class="reveal reveal-delay-2">
+      <h3 style="margin-top:3rem;margin-bottom:0.5rem">Prima e Dopo la Profilazione</h3>
+      <p style="font-size:0.88rem;margin-bottom:0">Come appare internet senza — e con — il tuo profilo associato.</p>
+      <div class="before-after">
+        <div class="ba-panel ba-before">
+          <div class="ba-label">⬛ Senza Profilazione</div>
+          <div class="ba-item">🔍 Risultati di ricerca generici</div>
+          <div class="ba-item">📰 Stesse notizie per tutti</div>
+          <div class="ba-item">📢 Pubblicità casuali</div>
+          <div class="ba-item">🎵 Classifiche musicali generiche</div>
+          <div class="ba-item">🛒 Elenchi prodotti standard</div>
+          <div class="ba-item">💰 Prezzi fissi per tutti</div>
+        </div>
+        <div class="ba-panel ba-after">
+          <div class="ba-label">🎯 Con Profilazione</div>
+          <div class="ba-item" style="color:var(--accent-purple)">🔍 Risultati di ricerca personalizzati</div>
+          <div class="ba-item" style="color:var(--accent-purple)">📰 Notizie selezionate in base alle tue opinioni</div>
+          <div class="ba-item" style="color:var(--accent-purple)">📢 Pubblicità basata sui tuoi interessi</div>
+          <div class="ba-item" style="color:var(--accent-purple)">🎵 Playlist adatta ai tuoi gusti</div>
+          <div class="ba-item" style="color:var(--accent-purple)">🛒 Prodotti "che potrebbero piacerti"</div>
+          <div class="ba-item" style="color:var(--accent-purple)">💰 Prezzi dinamici basati sui tuoi dati</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA -->
+<section id="how-it-works" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-intro reveal">
+      <div class="section-label">Capitolo 03</div>
+      <h2>Come <span class="text-gradient">Funziona</span></h2>
+      <div class="divider"></div>
+      <p>La pipeline di dati alla base di ogni esperienza personalizzata — dal comportamento grezzo alla previsione mirata.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="flow-diagram">
+        <div class="flow-node fn1">
+          <span class="node-icon">👁️</span>
+          <span class="node-title">Tu Interagisci</span>
+          <span class="node-sub">Clicchi, scorri, guardi</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn2">
+          <span class="node-icon">📡</span>
+          <span class="node-title">Dati Acquisiti</span>
+          <span class="node-sub">Sensori e tracker</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn3">
+          <span class="node-icon">🗄️</span>
+          <span class="node-title">Archiviazione Big Data</span>
+          <span class="node-sub">Petabyte di log</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn4">
+          <span class="node-icon">🤖</span>
+          <span class="node-title">Analisi ML</span>
+          <span class="node-sub">Rilevamento pattern</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn5">
+          <span class="node-icon">🎯</span>
+          <span class="node-title">Output Mirato</span>
+          <span class="node-sub">Il tuo feed personalizzato</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafico dati -->
+    <div class="chart-container reveal reveal-delay-2">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.5rem">
+        <div>
+          <h3 style="margin-bottom:0.25rem">Punti Dati Raccolti Per Utente</h3>
+          <p style="font-size:0.8rem">Media giornaliera dei segnali di dati acquisiti dalle principali piattaforme</p>
+        </div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+          <span class="inline-stat"><span class="stat-dot" style="background:var(--accent-blue)"></span>Media giornaliera</span>
+        </div>
+      </div>
+      <div class="chart-bars" id="dataChart"></div>
+      <div class="chart-x-axis"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESEMPI -->
+<section id="examples">
+  <div class="container">
+    <div class="section-intro reveal">
+      <div class="section-label">Capitolo 04</div>
+      <h2>Esempi <span class="text-gradient">nella Vita Reale</span></h2>
+      <div class="divider"></div>
+      <p>Gli algoritmi e la profilazione non sono astratti — plasmano la tua esperienza digitale quotidiana su ogni piattaforma che utilizzi.</p>
+    </div>
+    <div class="grid-3">
+      <div class="example-card reveal reveal-delay-1">
+        <div class="example-header" style="background:rgba(37,99,235,0.06)">
+          <div class="example-icon">📱</div>
+          <div>
+            <div class="example-tag tag-blue">Social Media</div>
+            <h3 style="margin:0">Curazione del Feed Social</h3>
+          </div>
+        </div>
+        <div class="example-body">
+          <p style="font-size:0.85rem">Piattaforme come Instagram e TikTok non mostrano i post in ordine cronologico. Un algoritmo decide cosa vedi prima, basandosi su ciò con cui hai interagito in passato.</p>
+          <div class="mock-feed">
+            <div class="mock-item">
+              <div class="mock-avatar" style="background:#2563eb">A</div>
+              <span style="color:var(--text-secondary)">⚽ Highlight sportivo che hai <strong>messo like</strong> la settimana scorsa</span>
+            </div>
+            <div class="mock-item">
+              <div class="mock-avatar" style="background:#7c3aed">B</div>
+              <span style="color:var(--text-secondary)">🎸 Post musicale da un account <strong>simile</strong></span>
+            </div>
+            <div class="mock-item">
+              <div class="mock-avatar" style="background:#0d9488">PUB</div>
+              <span style="color:var(--text-muted)">🛒 Annuncio: Sneakers che hai <strong>cercato</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-card reveal reveal-delay-2">
+        <div class="example-header" style="background:rgba(217,119,6,0.06)">
+          <div class="example-icon">📢</div>
+          <div>
+            <div class="example-tag tag-amber">Pubblicità</div>
+            <h3 style="margin:0">Personalizzazione degli Annunci</h3>
+          </div>
+        </div>
+        <div class="example-body">
+          <p style="font-size:0.85rem">Reti pubblicitarie come Google e Meta costruiscono un "profilo ombra" combinando la tua cronologia di ricerca, posizione, acquisti e conversazioni (tramite permessi microfono) per mostrare annunci inquietantemente precisi.</p>
+          <div class="mock-feed">
+            <div class="mock-item">🎮 Hai cercato "PC da gaming" → annuncio appare</div>
+            <div class="mock-item">✈️ Sei vicino a un aeroporto → annunci di viaggio</div>
+            <div class="mock-item">💊 Hai visitato siti di salute → annunci farmacia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-card reveal reveal-delay-3">
+        <div class="example-header" style="background:rgba(13,148,136,0.06)">
+          <div class="example-icon">🎬</div>
+          <div>
+            <div class="example-tag tag-teal">Streaming</div>
+            <h3 style="margin:0">Raccomandazioni di Contenuti</h3>
+          </div>
+        </div>
+        <div class="example-body">
+          <p style="font-size:0.85rem">Netflix e Spotify analizzano la tua cronologia di visione/ascolto, le valutazioni, l'ora del giorno e persino cosa salti per mantenerti coinvolto. L'80% delle visualizzazioni su Netflix proviene da raccomandazioni algoritmiche.</p>
+          <div class="mock-feed">
+            <div class="mock-item">🎵 "Perché ti è piaciuto questo artista…"</div>
+            <div class="mock-item">🎬 "I migliori contenuti per te stasera"</div>
+            <div class="mock-item">⏯️ La riproduzione automatica attiva l'episodio successivo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VANTAGGI -->
+<section id="benefits">
+  <div class="container">
+    <div class="section-intro reveal">
+      <div class="section-label">Capitolo 05</div>
+      <h2>I <span class="text-gradient">Vantaggi</span></h2>
+      <div class="divider"></div>
+      <p>Non tutto ciò che riguarda gli algoritmi e la profilazione è negativo. Se utilizzati eticamente, consentono innovazioni potenti che migliorano la vita quotidiana.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon">✨</div>
+        <div>
+          <h3>Migliore Personalizzazione</h3>
+          <p style="font-size:0.88rem">Trova musica che ami, libri adatti ai tuoi gusti e prodotti di cui hai davvero bisogno — senza sprecare ore a cercare. La profilazione rende la scoperta più rapida e pertinente.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon">🏥</div>
+        <div>
+          <h3>Scoperte Mediche</h3>
+          <p style="font-size:0.88rem">I big data e l'analisi algoritmica aiutano a rilevare il cancro prima, prevedere le epidemie e personalizzare i trattamenti medici in base ai profili individuali dei pazienti.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-icon">🛡️</div>
+        <div>
+          <h3>Sicurezza e Prevenzione delle Frodi</h3>
+          <p style="font-size:0.88rem">Le banche usano la profilazione comportamentale per segnalare immediatamente transazioni insolite. La tua carta viene bloccata prima che i soldi vengano rubati — perché l'algoritmo sa che non sei tu.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-icon">🌍</div>
+        <div>
+          <h3>Progresso Scientifico e Sociale</h3>
+          <p style="font-size:0.88rem">I dati aggregati e anonimizzati consentono la modellazione climatica, la pianificazione urbana, l'ottimizzazione del traffico e la risposta alle pandemie — benefici che si estendono a tutta la società.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISCHI -->
+<section id="risks">
+  <div class="container">
+    <div class="section-intro reveal">
+      <div class="section-label">Capitolo 06</div>
+      <h2>I <span class="text-gradient">Rischi</span></h2>
+      <div class="divider"></div>
+      <p>La stessa tecnologia che personalizza il tuo feed può anche essere usata per manipolare, discriminare e sorvegliare. Comprendere i rischi è essenziale per la cittadinanza digitale.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card risk-card reveal reveal-delay-1">
+        <div class="risk-icon">🔍</div>
+        <h3>Violazioni della Privacy</h3>
+        <p style="font-size:0.85rem">I tuoi dati vengono raccolti senza un consenso significativo, venduti a data broker e usati in modi che non hai mai accettato. Sei il prodotto, non il cliente.</p>
+        <div class="risk-meter">
+          <span>Gravità</span>
+          <div class="risk-bar"><div class="risk-fill" data-width="90"></div></div>
+          <span>90%</span>
+        </div>
+      </div>
+      <div class="card risk-card reveal reveal-delay-2">
+        <div class="risk-icon">👁️</div>
+        <h3>Sorveglianza di Massa</h3>
+        <p style="font-size:0.85rem">Governi e aziende possono tracciare i tuoi spostamenti, le tue associazioni e le tue credenze su larga scala. In alcuni paesi, questi dati vengono usati per reprimere l'opposizione politica.</p>
+        <div class="risk-meter">
+          <span>Gravità</span>
+          <div class="risk-bar"><div class="risk-fill" data-width="95"></div></div>
+          <span>95%</span>
+        </div>
+      </div>
+      <div class="card risk-card reveal reveal-delay-3">
+        <div class="risk-icon">⚖️</div>
+        <h3>Discriminazione Algoritmica</h3>
+        <p style="font-size:0.85rem">I dati di addestramento distorti portano a risultati distorti. Gli algoritmi di assunzione rifiutano candidati per razza. I punteggi di credito penalizzano ingiustamente le persone a basso reddito.</p>
+        <div class="risk-meter">
+          <span>Gravità</span>
+          <div class="risk-bar"><div class="risk-fill" data-width="82"></div></div>
+          <span>82%</span>
+        </div>
+      </div>
+      <div class="card risk-card reveal reveal-delay-4">
+        <div class="risk-icon">🧠</div>
+        <h3>Manipolazione dell'Informazione</h3>
+        <p style="font-size:0.85rem">Le bolle di filtro e le camere d'eco amplificano le visioni estreme. Gli algoritmi favoriscono l'indignazione perché genera coinvolgimento — creando una visione distorta della realtà e alimentando la polarizzazione.</p>
+        <div class="risk-meter">
+          <span>Gravità</span>
+          <div class="risk-bar"><div class="risk-fill" data-width="88"></div></div>
+          <span>88%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO INTERATTIVA -->
+<section id="demo">
+  <div class="container">
+    <div class="section-intro reveal">
+      <div class="section-label">Capitolo 07 — Interattivo</div>
+      <h2>Costruisci il Tuo <span class="text-gradient">Profilo Digitale</span></h2>
+      <div class="divider"></div>
+      <p>Clicca sugli interessi qui sotto e guarda come un algoritmo costruisce istantaneamente un profilo su di te — e decide quali annunci e contenuti mostrarti.</p>
+    </div>
+    <div class="demo-box reveal reveal-delay-1">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <div>
+          <h3 style="margin-bottom:0.25rem">Seleziona i Tuoi Interessi</h3>
+          <p style="font-size:0.82rem">Scegli quanti ne vuoi. L'algoritmo ti sta guardando. 👀</p>
+        </div>
+        <div class="demo-step-label" id="selectionCount">0 interessi selezionati</div>
+      </div>
+      <div class="demo-preferences" id="prefButtons">
+        <!-- Pulsanti generati da JS -->
+      </div>
+      <div class="profile-display" id="profileDisplay">
+        <div class="profile-empty" id="profileEmpty">
+          <div style="font-size:2.5rem;margin-bottom:0.75rem">🤖</div>
+          <strong>Nessun profilo ancora.</strong>
+          <p style="font-size:0.85rem;margin-top:0.4rem">Seleziona alcuni interessi sopra e l'algoritmo inizierà a costruire il tuo profilo in tempo reale.</p>
+        </div>
+        <div id="profileData" style="display:none">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">🎭</div>
+            <div>
+              <div style="font-weight:700;font-size:1rem" id="profileTitle">Profilo Utente</div>
+              <div style="font-size:0.8rem;color:var(--text-muted)" id="profileSubtitle">Confidenza: in calcolo...</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.5rem">Tag del Profilo</div>
+            <div class="profile-tag-list" id="profileTags"></div>
+          </div>
+          <div class="score-bars" id="scoreBars">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.75rem">Punteggi di Interesse</div>
+          </div>
+          <div class="profile-ads" id="profileAds">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.75rem">🎯 Contenuti Mirati Mostrati a Te</div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-reset">
+        <button class="btn-ghost" id="resetBtn" onclick="resetDemo()">🗑️ Cancella Profilo</button>
+        <span style="font-size:0.8rem;color:var(--text-muted)">← Ecco cosa vuol dire "Elimina i miei dati"</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSIONE -->
+<section id="conclusion">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.9)">Capitolo 08</div>
+      <h2 style="margin-top:0.75rem">Pensa in Modo Critico.<br>Agisci Digitalmente.</h2>
+      <div style="width:48px;height:3px;background:rgba(255,255,255,0.4);border-radius:2px;margin:1rem auto 1.5rem"></div>
+      <p>Gli algoritmi e la profilazione utenti non spariranno — ma hai più potere di quanto pensi. L'alfabetizzazione digitale inizia con la comprensione dei sistemi che plasmano la tua realtà.</p>
+    </div>
+    <div class="conclusion-tips reveal reveal-delay-1">
+      <div class="tip-card">
+        <span class="tip-icon">🔒</span>
+        <h3>Proteggi i Tuoi Dati</h3>
+        <p>Usa le impostazioni sulla privacy, limita i permessi delle app e leggi cosa accetti prima di cliccare "Accetta".</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🌐</span>
+        <h3>Diversifica le Tue Fonti</h3>
+        <p>Cerca attivamente notizie e opinioni al di fuori del tuo feed. Rompi intenzionalmente la tua bolla di filtro.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">❓</span>
+        <h3>Metti in Discussione le Raccomandazioni</h3>
+        <p>Chiediti: "Perché sto vedendo questo?" Gli algoritmi propongono contenuti che ti tengono coinvolto, non sempre contenuti veri.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">⚡</span>
+        <h3>Promuovi l'Equità</h3>
+        <p>Sostieni le normative che tengono le piattaforme responsabili per bias algoritmici, trasparenza e diritti sui dati.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Creato per <span>l'Educazione alla Cittadinanza Digitale</span> · Algoritmi & Profilazione Utenti · Contesto Big Data</p>
+  <p style="margin-top:0.4rem">Solo a scopo educativo. Nessun dato viene effettivamente raccolto su questa pagina.</p>
+</footer>
+
+<script src="scriptAlgoritmi.js"></script>
+</body>
+</html>

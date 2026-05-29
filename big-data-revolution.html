@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniData Pro | Intelligence & Profiling Ecosystem</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+        :root {
+            --bg: #030508;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-hover: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #00f2ff;
+            --accent-glow: rgba(0, 242, 255, 0.3);
+            --text: #ffffff;
+            --text-muted: #8a929e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); overflow-x: hidden; scroll-behavior: smooth; }
+
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 20% 30%, #1a1b3a 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, #0d2b3a 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px;
+            background: rgba(10, 10, 15, 0.8); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: 100px;
+            padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+        }
+        .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -1px; cursor: pointer; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: 0.3s; cursor: pointer; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        /* --- Page Logic --- */
+        .page { display: none; padding: 140px 10% 80px; animation: fadeInUp 0.8s ease forwards; }
+        .page.active { display: block; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Hero Styles --- */
+        .hero-title { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; line-height: 1; margin-bottom: 25px; }
+        .hero-tag { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: block; }
+
+        /* --- Content Blocks --- */
+        .content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 50px; }
+        
+        .glass-card {
+            background: var(--glass); border: 1px solid var(--border); border-radius: 30px; padding: 40px;
+            transition: 0.4s; position: relative; overflow: hidden;
+        }
+        .glass-card:hover { border-color: var(--accent); background: var(--glass-hover); transform: translateY(-5px); }
+        
+        /* Immagini nelle card */
+        .card-img {
+            width: 100%; height: 220px; border-radius: 20px; object-fit: cover; margin-bottom: 25px;
+            border: 1px solid var(--border);
+        }
+
+        .glass-card h3 { margin-bottom: 15px; font-size: 1.5rem; color: var(--accent); }
+        .glass-card p { color: var(--text-muted); line-height: 1.7; font-size: 1rem; }
+
+        .info-list { list-style: none; margin-top: 20px; }
+        .info-list li { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted); }
+        .info-list li i { color: var(--accent); margin-top: 5px; font-size: 0.9rem; }
+
+        /* --- Footer --- */
+        footer { border-top: 1px solid var(--border); padding: 50px 10%; text-align: center; margin-top: 50px; color: var(--text-muted); font-size: 0.9rem; }
+
+        .btn-next {
+            background: var(--accent); color: #000; padding: 15px 35px; border-radius: 100px;
+            text-decoration: none; font-weight: 700; display: inline-block; margin-top: 40px; transition: 0.3s; cursor: pointer;
+        }
+        .btn-next:hover { box-shadow: 0 0 25px var(--accent-glow); transform: scale(1.05); }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showPage('home')">OMNI<span>DATA</span></div>
+        <div class="nav-links">
+            <a onclick="showPage('home')" id="l-home" class="active">Overview</a>
+            <a onclick="showPage('ricerca')" id="l-ricerca">Ricerca</a>
+            <a onclick="showPage('sanita')" id="l-sanita">Sanità</a>
+            <a onclick="showPage('mobilita')" id="l-mobilita">Mobilità</a>
+            <a onclick="showPage('servizi')" id="l-servizi">Personalizzazione</a>
+        </div>
+    </nav>
+
+    <div id="home" class="page active">
+        <span class="hero-tag">The Big Data Revolution</span>
+        <h1 class="hero-title">Dalla Massa <br>al Valore.</h1>
+        <p style="max-width: 800px; font-size: 1.2rem; color: var(--text-muted);">
+            Interpretiamo il sistema nervoso della civiltà moderna. La profilazione intelligente trasforma il rumore dei dati in conoscenza predittiva.
+        </p>
+        
+        <div class="content-grid">
+            <div class="glass-card">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800" class="card-img" alt="Digital Core">
+                <h3>Cos'è la Profilazione?</h3>
+                <p>È il processo di estrazione di pattern comportamentali tramite l'analisi di dataset massivi, permettendo di creare modelli predittivi ad alta fedeltà per anticipare le sfide del domani.</p>
+            </div>
+            <div class="glass-card">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" class="card-img" alt="Global Data">
+                <h3>I 5 Pilastri</h3>
+                <p>Volume, Velocità, Varietà, Veridicità e Valore. Ogni bit di informazione, se correttamente profilato, diventa una leva strategica per il benessere collettivo.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="ricerca" class="page">
+        <h1 class="hero-title">Ricerca <br>Scientifica.</h1>
+        <div class="content-grid">
+            <div class="glass-card">
+                <img src="https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&q=80&w=800" class="card-img" alt="Laboratory">
+                <h3>High-Performance Computing</h3>
+                <p>Simulazioni atomiche e molecolari accelerate dall'intelligenza dei dati per ridurre i cicli di scoperta scientifica.</p>
+                <ul class="info-list">
+                    <li><i class="fas fa-check"></i> <b>Analisi Genomica:</b> Cure rare identificate in millisecondi.</li>
+                    <li><i class="fas fa-check"></i> <b>Materiali:</b> Polimeri eco-sostenibili progettati via software.</li>
+                    <li><i class="fas fa-check"></i> <b>Clima:</b> Previsioni meteo globali con precisione millimetrica.</li>
+					<li><i class="fas fa-check"></i> <b>Finanza:</b> Modellazione del rischio e trading ad alta frequenza.</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <img src="https://imgcdn.agendadigitale.eu/wp-content/uploads/2019/04/12154259/open-data.jpg" class="card-img" alt="Genetics">
+                <h3>Scienza Collaborativa</h3>
+                <p>Spesso identificata con la Citizen Science (o scienza dei cittadini), gioca un ruolo cruciale nella profilazione, raccolta, validazione e analisi dei dataset, trasformando persone non professioniste in contributori attivi della ricerca scientifica. Questo approccio partecipativo è particolarmente efficace nel monitoraggio ambientale (biodiversità, clima) e nelle scienze sociali, dove la raccolta di grandi volumi di dati distribuiti geograficamente o socialmente sarebbe altrimenti impossibile o troppo costosa.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="sanita" class="page">
+        <h1 class="hero-title">Sanità <br>Predittiva.</h1>
+        <div class="content-grid">
+            <div class="glass-card" style="grid-column: span 2;">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200" class="card-img" style="height: 350px;" alt="Medical AI">
+                <h3>Il Monitoraggio Continuo</h3>
+                <p>Trasformiamo l'approccio da curativo a preventivo. Analizziamo costantemente i dati storici e correnti dei pazienti (segni vitali, parametri biometrici) attraverso algoritmi di machine learning per individuare anomalie o trend che precedono l'insorgenza di patologie o complicazioni. Questo approccio permette di anticipare crisi, come sepsi o insufficienza cardiaca, e di ottimizzare i piani di cura.</p>
+            </div>
+            <div class="glass-card">
+                <h3>Medicina di Precisione</h3>
+                <ul class="info-list">
+                    <li><i class="fas fa-check"></i> <b>Farmacogenomica:</b> Farmaci sartoriali basati sul profilo DNA.</li>
+                    <li><i class="fas fa-check"></i> <b>Analisi Genetica e Biomarcatori:</b> Identificazione di alterazioni nel DNA o marcatori biologici per valutare la predisposizione a patologie.</li>
+                    <li><i class="fas fa-check"></i> <b>AI:</b> Analisi predittiva per anticipare l'insorgenza di malattie e personalizzare i trattamenti.</li>
+				</ul>
+            </div>
+            <div class="glass-card">
+                <h3>Ottimizzazione Risorse</h3>
+				<ul class="info-list">
+                <li><i class="fas fa-check"></i> <b>Gestione di personale e turni:</b>  I modelli predittivi anticipano i picchi di affluenza dei pazienti con settimane di anticipo, permettendo di rimodulare i turni del personale sanitario.</li>
+                <li><i class="fas fa-check"></i> <b>Gestione della spesa farmaceutica:</b> Strumenti predittivi permettono di pianificare in modo razionale e integrato l'acquisto e la distribuzione dei farmaci.</li>
+				<li><i class="fas fa-check"></i> <b>Riduzione inefficienze:</b>  La capacità di prevedere la domanda permette di allocare le risorse verso i settori a maggiore necessità, riducendo gli investimenti in aree dove la richiesta è in calo.</li>
+			    </ul>
+			</div>
+        </div>
+    </div>
+
+    <div id="mobilita" class="page">
+        <h1 class="hero-title">Smart <br>Mobility.</h1>
+        <div class="content-grid">
+            <div class="glass-card">
+                <img src="https://imgcdn.agendadigitale.eu/wp-content/uploads/2024/12/23120452/veicoli-autonomi-1.jpg" class="card-img" alt="Smart City">
+                <h3>Ecosistemi Urbani</h3>
+                <p>E' un modello di gestione dei trasporti in cui infrastrutture fisiche, soluzioni digitali e servizi di condivisione operano come un'unica rete interconnessa. A differenza della mobilità tradizionale, che vede i diversi mezzi (auto, bus, treni) come compartimenti stagni, l'ecosistema smart si basa sull'integrazione totale per ottimizzare i flussi e ridurre l'impatto ambientale.</p>
+            </div>
+            <div class="glass-card">
+                <img src="https://img.economyup.it/wp-content/uploads/2018/12/smartcity1-1200x675.jpg" class="card-img" alt="Automated Traffic">
+                <h3>Infrastrutture Intelligenti</h3>
+                <ul class="info-list">
+                    <li><i class="fas fa-traffic-light"></i> <b>Semafori:</b> Flussi fluidi che riducono le emissioni del 30%.</li>
+                    <li><i class="fas fa-tools"></i> <b>Manutenzione:</b> Sensori predittivi per la sicurezza dei ponti.</li>
+                    <li><i class="fas fa-leaf"></i> <b>Eco-Routing:</b> Percorsi dinamici per zone a bassa emissione.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="servizi" class="page">
+        <h1 class="hero-title">Servizi <br>Personalizzati.</h1>
+        <div class="content-grid">
+            <div class="glass-card">
+                <img src="https://t4.ftcdn.net/jpg/17/52/28/01/360_F_1752280131_Qk6AGRSNgd63zPMDlNStoOzorbiT8O7b.jpg" class="card-img" alt="Data Analytics">
+                <h3>Esperienza Iper-Sartoriale</h3>
+                <p>Servizi finanziari ed educativi profilati sui cicli reali dell'utente, offrendo soluzioni e supporto esattamente quando necessario. Anticipa i bisogni analizzando i dati comportamentali in tempo reale, eroga soluzioni finanziarie e pillole educative just-in-time.</p>
+            </div>
+            <div class="glass-card">
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800" class="card-img" alt="Privacy Shield">
+                <h3>Public Service & Ethics</h3>
+                <p>Nel 2026, l'e-government italiano e europeo si trova a un punto di svolta, cercando di bilanciare l'obbligo di massima trasparenza amministrativa con la necessità di tutelare la privacy individuale. La sfida è evitare che la pubblicazione di dati sveli informazioni sensibili.</p>
+            </div>
+            <div class="glass-card" style="grid-column: span 2; border-color: var(--accent);">
+                <h3>L'Etica del Dato</h3>
+                <p>La profilazione è uno strumento di emancipazione. OmniData si impegna a garantire che ogni bit analizzato serva a espandere le possibilità umane nel pieno rispetto della libertà individuale. </p>
+                <p>Profilazione come emancipazione: L'idea è che l'analisi dei dati (profilazione) non sia solo uno strumento di marketing, ma possa potenziare l'individuo. Esempi includono raccomandazioni personalizzate che aiutano a scoprire nuove opportunità, servizi sanitari predittivi o strumenti educativi adattivi che migliorano le capacità personali.</p>
+			    <p>OmniData e la responsabilità: L'impegno citato suggerisce un approccio "data-centric" ma umano, dove l'analisi mira a creare valore ("espandere le possibilità umane") piuttosto che alla mera sorveglianza.</p>
+			    <p>Rispetto della libertà individuale: Questo è il pilastro etico fondamentale. Significa che la profilazione deve essere trasparente, consenziente e non manipolatoria. La libertà individuale è rispettata quando i dati sono usati per servire l'utente, non per limitarne le scelte o condizionarne il comportamento in modo coercitivo.</p>
+			</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 OmniData Elite Project. Tecnologia, Etica e Progresso.</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            const activeLink = document.getElementById('l-' + pageId);
+            if(activeLink) activeLink.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

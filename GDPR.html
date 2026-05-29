@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GDPR - Guida Completa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f4f7fc;
+    color:#1f2937;
+    line-height:1.8;
+}
+
+/* HERO */
+
+header{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero{
+    max-width:950px;
+}
+
+.hero h1{
+    font-size:5rem;
+    margin-bottom:20px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.hero p{
+    font-size:1.4rem;
+    opacity:0.95;
+    margin-bottom:40px;
+}
+
+.hero a{
+    display:inline-block;
+    padding:16px 40px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.hero a:hover{
+    background:#1d4ed8;
+    transform:translateY(-3px);
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#0f172a;
+    padding:18px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 14px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#60a5fa;
+}
+
+/* SECTIONS */
+
+section{
+    padding:90px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:2.8rem;
+    color:#1d4ed8;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#64748b;
+    font-size:1.1rem;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+.card h3{
+    color:#2563eb;
+    margin-bottom:18px;
+    font-size:1.4rem;
+}
+
+.card ul{
+    padding-left:20px;
+}
+
+.card li{
+    margin-bottom:10px;
+}
+
+/* TIMELINE */
+
+.timeline{
+    position:relative;
+    max-width:1000px;
+    margin:auto;
+}
+
+.timeline::after{
+    content:'';
+    position:absolute;
+    width:4px;
+    background:#2563eb;
+    top:0;
+    bottom:0;
+    left:50%;
+    margin-left:-2px;
+}
+
+.timeline-item{
+    padding:20px 40px;
+    position:relative;
+    width:50%;
+}
+
+.timeline-item::after{
+    content:'';
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:#2563eb;
+    border-radius:50%;
+    top:25px;
+    right:-11px;
+}
+
+.left{
+    left:0;
+}
+
+.right{
+    left:50%;
+}
+
+.right::after{
+    left:-11px;
+}
+
+.timeline-content{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:30px;
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+    padding:18px;
+    text-align:left;
+}
+
+table td{
+    padding:18px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+table tr:hover{
+    background:#f8fbff;
+}
+
+/* QUOTE */
+
+.quote{
+    background:#1e293b;
+    color:white;
+    padding:70px 10%;
+    text-align:center;
+}
+
+.quote h2{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.quote p{
+    max-width:900px;
+    margin:auto;
+    opacity:0.9;
+}
+
+/* FOOTER */
+
+footer{
+    background:#020617;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+footer p{
+    opacity:0.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .hero p{
+        font-size:1.1rem;
+    }
+
+    .timeline::after{
+        left:20px;
+    }
+
+    .timeline-item{
+        width:100%;
+        padding-left:70px;
+        padding-right:20px;
+    }
+
+    .timeline-item::after{
+        left:9px;
+    }
+
+    .right{
+        left:0;
+    }
+
+    nav a{
+        display:inline-block;
+        margin:8px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="hero">
+
+<h1>GDPR</h1>
+
+<p>
+General Data Protection Regulation — il regolamento europeo che disciplina
+la protezione dei dati personali e la privacy digitale.
+</p>
+
+<a href="#intro">Inizia la lettura</a>
+
+</div>
+
+</header>
+
+<nav>
+<a href="#intro">Introduzione</a>
+<a href="#principi">Principi</a>
+<a href="#diritti">Diritti</a>
+<a href="#figure">Figure</a>
+<a href="#sicurezza">Sicurezza</a>
+<a href="#sanzioni">Sanzioni</a>
+</nav>
+
+<!-- INTRO -->
+
+<section id="intro">
+
+<div class="section-title">
+<h2>Cos’è il GDPR</h2>
+<p>Il regolamento europeo più importante sulla protezione dei dati.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Definizione</h3>
+
+<p>
+Il GDPR (General Data Protection Regulation)
+è il Regolamento UE 2016/679 entrato pienamente
+in vigore il 25 maggio 2018.
+</p>
+
+<p>
+Disciplina il trattamento dei dati personali
+nell’Unione Europea e nello Spazio Economico Europeo.
+</p>
+</div>
+
+<div class="card">
+<h3>Obiettivi principali</h3>
+
+<ul>
+<li>Proteggere i diritti delle persone</li>
+<li>Uniformare la normativa privacy europea</li>
+<li>Aumentare la trasparenza</li>
+<li>Responsabilizzare le organizzazioni</li>
+<li>Garantire maggiore controllo sui dati</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>A chi si applica</h3>
+
+<ul>
+<li>Aziende private</li>
+<li>Enti pubblici</li>
+<li>Startup e SaaS</li>
+<li>Ecommerce</li>
+<li>Piattaforme online</li>
+<li>Società extra-UE che trattano dati UE</li>
+</ul>
+</div>
+
+</div>
+
+</section>
+
+<!-- DATI PERSONALI -->
+
+<section>
+
+<div class="section-title">
+<h2>Dati Personali</h2>
+<p>Qualsiasi informazione che identifica una persona.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Esempi di dati</h3>
+
+<ul>
+<li>Nome e cognome</li>
+<li>Email</li>
+<li>Telefono</li>
+<li>Indirizzo IP</li>
+<li>Cookie identificativi</li>
+<li>Dati bancari</li>
+<li>Geolocalizzazione</li>
+<li>Fotografie</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Dati sensibili</h3>
+
+<p>
+Le categorie particolari di dati richiedono
+protezioni più rigorose.
+</p>
+
+<ul>
+<li>Dati sanitari</li>
+<li>Religione</li>
+<li>Orientamento sessuale</li>
+<li>Opinioni politiche</li>
+<li>Dati genetici</li>
+<li>Dati biometrici</li>
+</ul>
+</div>
+
+</div>
+
+</section>
+
+<!-- PRINCIPI -->
+
+<section id="principi">
+
+<div class="section-title">
+<h2>Principi Fondamentali</h2>
+<p>I principi dell’articolo 5 del GDPR.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Liceità e trasparenza</h3>
+
+<p>
+Il trattamento deve avere una base giuridica valida
+ed essere comprensibile per l’utente.
+</p>
+</div>
+
+<div class="card">
+<h3>Limitazione della finalità</h3>
+
+<p>
+I dati possono essere raccolti solo per finalità
+specifiche e legittime.
+</p>
+</div>
+
+<div class="card">
+<h3>Minimizzazione</h3>
+
+<p>
+Devono essere raccolti soltanto
+i dati strettamente necessari.
+</p>
+</div>
+
+<div class="card">
+<h3>Esattezza</h3>
+
+<p>
+I dati devono essere aggiornati,
+corretti e affidabili.
+</p>
+</div>
+
+<div class="card">
+<h3>Conservazione limitata</h3>
+
+<p>
+I dati non possono essere conservati
+indefinitamente.
+</p>
+</div>
+
+<div class="card">
+<h3>Accountability</h3>
+
+<p>
+Il titolare deve poter dimostrare
+la conformità al GDPR.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- BASI GIURIDICHE -->
+
+<section>
+
+<div class="section-title">
+<h2>Basi Giuridiche del Trattamento</h2>
+<p>Un trattamento è lecito solo con una base giuridica valida.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Consenso</h3>
+
+<ul>
+<li>Libero</li>
+<li>Specifico</li>
+<li>Informato</li>
+<li>Inequivocabile</li>
+<li>Revocabile</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Contratto</h3>
+
+<p>
+Necessario per eseguire un contratto,
+ad esempio la spedizione di un ordine ecommerce.
+</p>
+</div>
+
+<div class="card">
+<h3>Legittimo interesse</h3>
+
+<p>
+Possibile solo se non prevalgono
+i diritti dell’interessato.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DIRITTI -->
+
+<section id="diritti">
+
+<div class="section-title">
+<h2>Diritti degli Interessati</h2>
+<p>Il cittadino mantiene il controllo sui propri dati.</p>
+</div>
+
+<table>
+
+<tr>
+<th>Diritto</th>
+<th>Descrizione</th>
+</tr>
+
+<tr>
+<td>Accesso</td>
+<td>Conoscere quali dati vengono trattati.</td>
+</tr>
+
+<tr>
+<td>Rettifica</td>
+<td>Correggere dati errati o incompleti.</td>
+</tr>
+
+<tr>
+<td>Oblio</td>
+<td>Richiedere la cancellazione dei dati.</td>
+</tr>
+
+<tr>
+<td>Portabilità</td>
+<td>Ricevere i dati in formato interoperabile.</td>
+</tr>
+
+<tr>
+<td>Opposizione</td>
+<td>Opporsi a marketing o profilazione.</td>
+</tr>
+
+<tr>
+<td>Limitazione</td>
+<td>Bloccare temporaneamente il trattamento.</td>
+</tr>
+
+</table>
+
+</section>
+
+<!-- FIGURE -->
+
+<section id="figure">
+
+<div class="section-title">
+<h2>Figure Principali</h2>
+<p>Le figure coinvolte nella gestione dei dati.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Titolare del trattamento</h3>
+
+<p>
+Decide finalità e mezzi del trattamento dei dati.
+</p>
+</div>
+
+<div class="card">
+<h3>Responsabile del trattamento</h3>
+
+<p>
+Tratta dati per conto del titolare.
+</p>
+
+<p>
+Esempi:
+cloud provider, software SaaS, consulenti IT.
+</p>
+</div>
+
+<div class="card">
+<h3>DPO</h3>
+
+<p>
+Il Data Protection Officer è una figura indipendente
+che supervisiona la conformità privacy.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SICUREZZA -->
+
+<section id="sicurezza">
+
+<div class="section-title">
+<h2>Sicurezza e Cybersecurity</h2>
+<p>Il GDPR richiede anche protezione tecnica concreta.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Misure tecniche</h3>
+
+<ul>
+<li>Cifratura</li>
+<li>Backup</li>
+<li>Controllo accessi</li>
+<li>Logging</li>
+<li>Protezione applicativa</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Data Breach</h3>
+
+<p>
+Una violazione deve essere notificata entro 72 ore
+se esiste un rischio per gli interessati.
+</p>
+</div>
+
+<div class="card">
+<h3>Privacy by Design</h3>
+
+<p>
+La protezione dei dati deve essere integrata
+fin dalla progettazione del sistema.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section>
+
+<div class="section-title">
+<h2>Timeline GDPR</h2>
+<p>Le tappe principali del regolamento.</p>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item left">
+<div class="timeline-content">
+<h3>2016</h3>
+<p>Approvazione del Regolamento UE 2016/679.</p>
+</div>
+</div>
+
+<div class="timeline-item right">
+<div class="timeline-content">
+<h3>2018</h3>
+<p>Entrata in vigore ufficiale del GDPR.</p>
+</div>
+</div>
+
+<div class="timeline-item left">
+<div class="timeline-content">
+<h3>Oggi</h3>
+<p>
+Il GDPR è considerato uno standard globale
+per la data governance.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- SANZIONI -->
+
+<section id="sanzioni">
+
+<div class="section-title">
+<h2>Sanzioni GDPR</h2>
+<p>Le multe possono essere estremamente elevate.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Violazioni minori</h3>
+
+<p>
+Fino a 10 milioni di euro
+oppure il 2% del fatturato globale.
+</p>
+</div>
+
+<div class="card">
+<h3>Violazioni gravi</h3>
+
+<p>
+Fino a 20 milioni di euro
+oppure il 4% del fatturato globale.
+</p>
+</div>
+
+<div class="card">
+<h3>Danni reputazionali</h3>
+
+<p>
+Le conseguenze possono compromettere
+la fiducia dei clienti e degli utenti.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- QUOTE -->
+
+<div class="quote">
+
+<h2>Perché il GDPR è importante</h2>
+
+<p>
+Il GDPR non è soltanto una normativa sulla privacy:
+è un modello globale di governance dei dati,
+sicurezza informatica, trasparenza digitale
+e tutela dei diritti fondamentali.
+</p>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>GDPR - General Data Protection Regulation</h2>
+
+<br>
+
+<p>
+Protezione dati • Privacy • Cybersecurity • Compliance
+</p>
+
+<br>
+
+<p>
+Realizzato in HTML e CSS
+</p>
+
+</footer>
+
+</body>
+</html>
